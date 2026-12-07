@@ -108,4 +108,4 @@ jobs:
             require("fs").writeFileSync(".pa11yci.json", JSON.stringify(config, null, 2));
           '
           cat .pa11yci.json
-          npx -y pa11y-ci@3 --config .pa11yci.json
+          npx -y pa11y-ci@4 --config .pa11yci.json
