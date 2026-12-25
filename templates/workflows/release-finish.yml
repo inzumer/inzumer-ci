@@ -13,7 +13,7 @@ permissions:
 jobs:
   finish:
     if: github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'release/')
-    uses: inzumer/inzumer-ci/.github/workflows/release-finish.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/release-finish.yml@v2
     with:
       version: ${{ github.event.pull_request.head.ref }}
       development-branch: develop

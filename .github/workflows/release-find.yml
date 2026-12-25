@@ -15,7 +15,7 @@ on:
         default: 12
       ci-ref:
         type: string
-        default: v1
+        default: v2
     outputs:
       version:
         description: Version of the open release PR, empty when there is none.
@@ -24,6 +24,7 @@ on:
 jobs:
   find:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: read
@@ -31,7 +32,7 @@ jobs:
       version: ${{ steps.find.outputs.version }}
     steps:
       - name: Checkout inzumer-ci scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: inzumer/inzumer-ci
           ref: ${{ inputs.ci-ref }}

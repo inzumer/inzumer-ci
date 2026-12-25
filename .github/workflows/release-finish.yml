@@ -16,23 +16,24 @@ on:
         default: main
       ci-ref:
         type: string
-        default: v1
+        default: v2
 
 jobs:
   finish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
     steps:
       - name: Checkout ${{ inputs.production-branch }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.production-branch }}
           fetch-depth: 0
 
       - name: Checkout inzumer-ci scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: inzumer/inzumer-ci
           ref: ${{ inputs.ci-ref }}

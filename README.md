@@ -5,7 +5,7 @@ Reusable GitHub Actions workflows shared by every Inzumer repository (Milimon, Z
 line pinned to the major tag:
 
 ```yaml
-uses: inzumer/inzumer-ci/.github/workflows/<workflow>.yml@v1
+uses: inzumer/inzumer-ci/.github/workflows/<workflow>.yml@v2
 ```
 
 Ready-to-copy callers live in [`templates/`](./templates).
@@ -77,7 +77,7 @@ only, save it as the `PRIVATE_DEPS_TOKEN` secret of the caller and pass it to `n
 ```yaml
 jobs:
   ci:
-    uses: inzumer/inzumer-ci/.github/workflows/node-ci.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/node-ci.yml@v2
     secrets:
       private-deps-token: ${{ secrets.PRIVATE_DEPS_TOKEN }}
 ```
@@ -104,12 +104,18 @@ works for repositories without trusted publishing.
 
 Tags `vX.Y.Z` plus a moving major tag (`v1`). Breaking changes to inputs or behavior go to a new
 major (`v2`), so callers upgrade on purpose. Keep the `ci-ref` input equal to the ref in `uses:`
-(both default to `v1`).
+(it defaults to `v2`).
 
-**v2** only changes `changesets-release.yml`: it runs `changesets/action` v2, which needs the
-**Changesets CLI v3** (`@changesets/cli` ^3, Node ^22.11 or ^24; the `prettier` option of
-`.changeset/config.json` became `format`). Packages still on CLI v2 keep
-`changesets-release.yml@v1`; the other workflows are the same in both.
+**v2** runs `changesets/action` v2, which needs the **Changesets CLI v3** (`@changesets/cli` ^3, Node
+^22.11 or ^24; the `prettier` option of `.changeset/config.json` became `format`), and since 2.2.0
+locks its tools, limits the time of every job and uses the current major of each action. **v1** stays
+as it was.
+
+## Tools
+
+`serve`, `pa11y-ci` and `jscpd` are locked in `tools/package-lock.json` and CI audits them. To update
+one, change its exact version in `tools/package.json` and run
+`npm install --prefix tools --ignore-scripts`.
 
 ## Development
 

@@ -19,12 +19,13 @@ on:
         default: ''
       ci-ref:
         type: string
-        default: v1
+        default: v2
 
 jobs:
   merge:
     if: inputs.version != '' && vars.RELEASE_AUTO_MERGE != 'false'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
@@ -38,13 +39,13 @@ jobs:
             --merge --subject "Merge branch 'release/${{ inputs.version }}'"
 
       - name: Checkout ${{ inputs.production-branch }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.production-branch }}
           fetch-depth: 0
 
       - name: Checkout inzumer-ci scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: inzumer/inzumer-ci
           ref: ${{ inputs.ci-ref }}

@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   security:
-    uses: inzumer/inzumer-ci/.github/workflows/security.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/security.yml@v2
     with:
       audit-level: high
       # Private repositories without GitHub Advanced Security:

@@ -25,23 +25,29 @@ on:
       ci-ref:
         description: Ref of inzumer-ci whose scripts are used (keep it equal to the `uses:` ref).
         type: string
-        default: v1
+        default: v2
 
 jobs:
   duplication:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: inzumer/inzumer-ci
           ref: ${{ inputs.ci-ref }}
           path: .inzumer-ci
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
+
+      - name: Install the locked tools
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: npm ci --prefix .inzumer-ci/tools --omit=dev --ignore-scripts
 
       - name: Find repeated code
         env:
@@ -51,7 +57,7 @@ jobs:
           MIN_TOKENS: ${{ inputs.min-tokens }}
         run: |
           # shellcheck disable=SC2086
-          npx -y jscpd@4 $PATHS --ignore "$IGNORE,.inzumer-ci/**" --min-lines "$MIN_LINES" \
+          .inzumer-ci/tools/node_modules/.bin/jscpd $PATHS --ignore "$IGNORE,.inzumer-ci/**" --min-lines "$MIN_LINES" \
             --min-tokens "$MIN_TOKENS" --reporters json --output .jscpd --silent || true
 
       - name: Report
