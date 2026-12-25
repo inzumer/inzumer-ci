@@ -12,13 +12,20 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+      - name: Install the locked tools
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: npm ci --prefix tools --ignore-scripts
+      - name: Audit the tools
+        run: npm audit --prefix tools --audit-level=low
       - name: Format
-        run: npx -y prettier@3 --check "**/*.{md,yml,mjs,json}"
+        run: tools/node_modules/.bin/prettier --check "**/*.{md,yml,mjs,json}"
       - name: Script tests
         run: node --test "scripts/**/__tests__/*.test.mjs"
       - name: Shell scripts
@@ -26,7 +33,7 @@ jobs:
       - name: Workflows and templates match the GitHub Actions schema
         run: |
           for f in .github/workflows/*.yml templates/workflows/*.yml; do
-            npx -y @action-validator/cli "$f"
+            tools/node_modules/.bin/action-validator "$f"
           done
 
   # Self-test: the reusable accessibility audit must pass on the fixture site.
@@ -38,6 +45,7 @@ jobs:
       paths: |
         /
         /about
+      ci-ref: ${{ github.head_ref || github.ref_name }}
 
   duplication:
     uses: ./.github/workflows/duplication.yml

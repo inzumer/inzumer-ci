@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   ci:
-    uses: inzumer/inzumer-ci/.github/workflows/node-ci.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/node-ci.yml@v2
     # Private dependencies installed from GitHub (git+https): pass a read-only token.
     # secrets:
     #   private-deps-token: ${{ secrets.PRIVATE_DEPS_TOKEN }}

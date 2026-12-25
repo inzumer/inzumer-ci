@@ -1,0 +1,24 @@
+{
+  "name": "inzumer-ci-tools",
+  "private": true,
+  "description": "Tools the workflows run, with their dependencies locked and audited",
+  "license": "MIT",
+  "dependencies": {
+    "jscpd": "5.4.4",
+    "pa11y-ci": "5.0.0",
+    "serve": "14.2.8"
+  },
+  "devDependencies": {
+    "@action-validator/cli": "0.6.0",
+    "prettier": "3.10.3"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domelementtype": "^3.0.0",
+    "domhandler": "^6.0.1",
+    "domutils": "^4.1.2",
+    "htmlparser2": "^12.0.0",
+    "parse5": "^8.1.1"
+  }
+}

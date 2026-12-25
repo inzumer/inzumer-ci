@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   a11y:
-    uses: inzumer/inzumer-ci/.github/workflows/a11y.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/a11y.yml@v2
     with:
       package-manager: npm
       build-command: npm run build

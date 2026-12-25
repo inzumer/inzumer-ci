@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   find:
-    uses: inzumer/inzumer-ci/.github/workflows/release-find.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/release-find.yml@v2
 
   validate:
     needs: find
@@ -29,7 +29,7 @@ jobs:
 
   merge:
     needs: [find, validate]
-    uses: inzumer/inzumer-ci/.github/workflows/release-merge.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/release-merge.yml@v2
     with:
       version: ${{ needs.find.outputs.version }}
       development-branch: develop

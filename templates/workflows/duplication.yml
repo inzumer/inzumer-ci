@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   duplication:
-    uses: inzumer/inzumer-ci/.github/workflows/duplication.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/duplication.yml@v2
     with:
       paths: src scripts
       ignore: '**/*.json,**/*.md,**/i18n/**,**/__tests__/**'

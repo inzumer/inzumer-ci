@@ -19,6 +19,10 @@ on:
       node-version-file:
         type: string
         default: .nvmrc
+      timeout-minutes:
+        description: Stop the job after these minutes.
+        type: number
+        default: 30
       audit-level:
         description: Run `<package-manager> audit` failing at this level (low, moderate, high, critical); empty to skip.
         type: string
@@ -34,7 +38,7 @@ on:
       ci-ref:
         description: Ref of inzumer-ci whose scripts are used (keep it equal to the `uses:` ref).
         type: string
-        default: v1
+        default: v2
     secrets:
       private-deps-token:
         description: Read-only token for private dependencies installed from GitHub (git+https URLs); optional.
@@ -43,18 +47,19 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout-minutes }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref || github.ref }}
 
       - name: Setup pnpm
         if: inputs.package-manager == 'pnpm'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: ${{ inputs.node-version-file }}
           cache: ${{ inputs.package-manager }}
@@ -84,7 +89,7 @@ jobs:
 
       - name: Checkout inzumer-ci scripts
         if: inputs.coverage-summary != '' && !cancelled()
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: inzumer/inzumer-ci
           ref: ${{ inputs.ci-ref }}
@@ -100,7 +105,7 @@ jobs:
 
       - name: Upload the coverage report
         if: inputs.coverage-summary != '' && !cancelled()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/

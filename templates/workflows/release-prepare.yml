@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   prepare:
-    uses: inzumer/inzumer-ci/.github/workflows/release-prepare.yml@v1
+    uses: inzumer/inzumer-ci/.github/workflows/release-prepare.yml@v2
     with:
       development-branch: develop
       bump: ${{ inputs.bump || 'auto' }}
